@@ -1,5 +1,5 @@
 {
-    "arrowParens": "always",
-    "trailingComma": "none",
-    "proseWrap": "never"
+  "arrowParens": "always",
+  "trailingComma": "none",
+  "proseWrap": "never"
 }

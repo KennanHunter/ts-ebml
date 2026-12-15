@@ -34,7 +34,7 @@ jobs:
         run: npm run fmt
 
       - name: Diff
-        run: git diff --exit-code -- . ':(exclude)lib/test.js' 
+        run: git diff --exit-code -- . ':(exclude)lib/test.js'
 
       - name: Doc
         run: npm run doc

@@ -1,6 +1,6 @@
 ﻿import * as EBML from "./EBML";
 import * as tools from "./tools";
-const schema: any = require("matroska-schema");
+import schema from "matroska-schema";
 const { byEbmlID }: { byEbmlID: { [key: number]: EBML.Schema } } = schema;
 
 interface DataTree {

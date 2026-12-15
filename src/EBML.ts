@@ -1,17 +1,12 @@
 ﻿export type ChildElementsValue =
-  | NumberElement
-  | StringElement
-  | BinaryElement
-  | DateElement;
+  NumberElement | StringElement | BinaryElement | DateElement;
 export type EBMLElementValue = MasterElement | ChildElementsValue;
 export type ChildElementBuffer = ChildElement & { data: Buffer };
 export type EBMLElementBuffer = MasterElement | ChildElementBuffer;
 export type EBMLElementBufferValue =
-  | MasterElement
-  | (ChildElementsValue & { data: Buffer });
+  MasterElement | (ChildElementsValue & { data: Buffer });
 export type EBMLElementDetail = (
-  | MasterElement
-  | (ChildElementsValue & { data: Buffer })
+  MasterElement | (ChildElementsValue & { data: Buffer })
 ) &
   ElementDetail;
 

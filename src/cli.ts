@@ -2,7 +2,7 @@
 import { Decoder, Encoder, Reader, tools } from "./";
 import { program } from "commander";
 import fs from "fs";
-const version: string = require("../package.json").version;
+const version = "3.0.2";
 
 program
   .version(version)

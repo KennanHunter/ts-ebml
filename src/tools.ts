@@ -1,8 +1,12 @@
 ﻿import { Int64BE, Uint64BE } from "int64-buffer";
 import * as EBML from "./EBML";
 import Encoder from "./EBMLEncoder";
-const { tools: _tools } = require("ebml");
-const _block = require("ebml-block");
+// `ebml`'s ESM build only exports named members (no default); import
+// `tools` directly instead of destructuring a default. `ebml-block` is
+// CJS with `module.exports = fn`, which esModuleInterop presents as
+// the default export.
+import { tools as _tools } from "ebml";
+import _block from "ebml-block";
 
 export const readVint: (
   buffer: Buffer,

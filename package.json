@@ -2,6 +2,7 @@
   "name": "ts-ebml",
   "version": "3.0.2",
   "description": "ebml decoder and encoder",
+  "type": "module",
   "scripts": {
     "clean": "rimraf lib/* dist/* test/*.js",
     "build": "npm run clean && tsc -p . && npm run _build_standalone && npm run _build_test",
@@ -31,6 +32,7 @@
   },
   "homepage": "https://github.com/legokichi/ts-ebml#readme",
   "dependencies": {
+    "buffer": "^6.0.3",
     "commander": "^12.0.0",
     "ebml": "^3.0.0",
     "ebml-block": "^1.1.2",
