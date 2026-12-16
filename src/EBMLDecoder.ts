@@ -7,7 +7,7 @@ const { byEbmlID }: { byEbmlID: { [key: number]: EBML.Schema } } = schema;
 enum State {
   STATE_TAG = 1,
   STATE_SIZE = 2,
-  STATE_CONTENT = 3
+  STATE_CONTENT = 3,
 }
 
 export default class EBMLDecoder {
@@ -68,7 +68,7 @@ export default class EBMLDecoder {
         name: "unknown",
         level: -1,
         type: "unknown",
-        description: "unknown"
+        description: "unknown",
       };
     }
   }
@@ -98,7 +98,7 @@ export default class EBMLDecoder {
     const buf = this._buffer.subarray(this._cursor, this._cursor + tag.length);
     const tagNum = buf.reduce(
       (o, v, i, arr) => o + v * Math.pow(16, 2 * (arr.length - 1 - i)),
-      0
+      0,
     );
 
     const schema = this.getSchemaInfo(tagNum);
@@ -116,7 +116,7 @@ export default class EBMLDecoder {
       dataStart: null,
       dataEnd: null,
       dataSize: null,
-      data: null
+      data: null,
     } as any;
     // +-----------+------------+--------------------+
     // | tag: vint | size: vint | data: Buffer(size) |
@@ -212,7 +212,7 @@ export default class EBMLDecoder {
     // raw data of tag content
     const data = this._buffer.subarray(
       this._cursor,
-      this._cursor + tagObj.dataSize
+      this._cursor + tagObj.dataSize,
     );
 
     // 読み終わったバッファを捨てて読み込んでいる部分のバッファのみ残す
@@ -250,7 +250,7 @@ export default class EBMLDecoder {
           tagObj.value = data.readDoubleBE(0);
         } else {
           console.warn(
-            `cannot read ${tagObj.dataSize} octets float. failback to 0`
+            `cannot read ${tagObj.dataSize} octets float. failback to 0`,
           );
           tagObj.value = 0;
         }
@@ -276,7 +276,7 @@ export default class EBMLDecoder {
         // Date - signed 8 octets integer in nanoseconds with 0 indicating
         // the precise beginning of the millennium (at 2001-01-01T00:00:00,000000000 UTC)
         tagObj.value = convertEBMLDateToJSDate(
-          Number(tools.bigIntFromSignedBufferBE(data))
+          Number(tools.bigIntFromSignedBufferBE(data)),
         );
         break;
       }

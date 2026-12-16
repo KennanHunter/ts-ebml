@@ -132,7 +132,7 @@ type ElementDetail = {
 namespace tools {
   export function readVint(
     buffer: Buffer,
-    start: number
+    start: number,
   ): null | { length: number; value: number };
   export function writeVint(val: number): Buffer;
   export function readBlock(buf: ArrayBuffer): EBML.SimpleBlock;
@@ -160,7 +160,9 @@ npm test        # build and run tests
 - `MOZ_LOG_FILE="log.txt" MOZ_LOG="MediaDemuxer:5" /Applications/Firefox.app/Contents/MacOS/firefox-bin`
 - chrome://media-internals/
 - chrome://webrtc-internals/
-- ./out/gn/Chromium.app/Contents/MacOS/Chromium -vmodule="_video_=0,_ffmpeg_=1,_media_=1" https://webrtc.github.io/samples/src/content/getusermedia/record/
+- ./out/gn/Chromium.app/Contents/MacOS/Chromium
+  -vmodule="_video_=0,_ffmpeg_=1,_media_=1"
+  https://webrtc.github.io/samples/src/content/getusermedia/record/
 - `ffmpeg -i not_seekable.webm -c copy seekable.webm`
 - `mkclean --doctype 4 --keep-cues --optimize not_seekable.webm seekable.webm`
 - `webm_info -a foo.webm` - https://chromium.googlesource.com/webm/libwebm
@@ -181,39 +183,53 @@ MIT
 
 ### chrome
 
-- MediaRecorder output should have Cues element - https://bugs.chromium.org/p/chromium/issues/detail?id=561606
-- Videos created with MediaRecorder API are not seekable / scrubbable - https://bugs.chromium.org/p/chromium/issues/detail?id=569840
-- No duration or seeking cue for opus audio produced with mediarecoder - https://bugs.chromium.org/p/chromium/issues/detail?id=599134
-- MediaRecorder: consider producing seekable WebM files - https://bugs.chromium.org/p/chromium/issues/detail?id=642012
+- MediaRecorder output should have Cues element -
+  https://bugs.chromium.org/p/chromium/issues/detail?id=561606
+- Videos created with MediaRecorder API are not seekable / scrubbable -
+  https://bugs.chromium.org/p/chromium/issues/detail?id=569840
+- No duration or seeking cue for opus audio produced with mediarecoder -
+  https://bugs.chromium.org/p/chromium/issues/detail?id=599134
+- MediaRecorder: consider producing seekable WebM files -
+  https://bugs.chromium.org/p/chromium/issues/detail?id=642012
 
 ### firefox
 
-- Seeking in WebM files with no Cues element is not supported - https://bugzilla.mozilla.org/show_bug.cgi?id=657791
-- Recorder video clips result can't replay /seekable on firefox - https://bugzilla.mozilla.org/show_bug.cgi?id=969290
+- Seeking in WebM files with no Cues element is not supported -
+  https://bugzilla.mozilla.org/show_bug.cgi?id=657791
+- Recorder video clips result can't replay /seekable on firefox -
+  https://bugzilla.mozilla.org/show_bug.cgi?id=969290
 
 ### others
 
-- Optimizing WebM Video for Faster Streaming and Seeking - https://rigor.com/blog/2016/02/optimizing-webm-video-for-faster-streaming-and-seeking
-- Creation of Seekable Files - https://github.com/w3c/mediacapture-record/issues/119
+- Optimizing WebM Video for Faster Streaming and Seeking -
+  https://rigor.com/blog/2016/02/optimizing-webm-video-for-faster-streaming-and-seeking
+- Creation of Seekable Files -
+  https://github.com/w3c/mediacapture-record/issues/119
 
 ## media recorder media source gap
 
 ### chrome
 
-- MediaSource api not able to play webm video recorded from MediaRecorder - https://bugs.chromium.org/p/chromium/issues/detail?id=606000
-- Video playback freezes using MediaSource API (MSE) - https://bugs.chromium.org/p/chromium/issues/detail?id=678269
-- MediaSource API: Appending chunks to a SourceBuffer creates gaps and playback stops - https://bugs.chromium.org/p/chromium/issues/detail?id=688490
-- Playback of video segments freezes with errors in media-internals - https://bugs.chromium.org/p/chromium/issues/detail?id=711829
+- MediaSource api not able to play webm video recorded from MediaRecorder -
+  https://bugs.chromium.org/p/chromium/issues/detail?id=606000
+- Video playback freezes using MediaSource API (MSE) -
+  https://bugs.chromium.org/p/chromium/issues/detail?id=678269
+- MediaSource API: Appending chunks to a SourceBuffer creates gaps and playback
+  stops - https://bugs.chromium.org/p/chromium/issues/detail?id=688490
+- Playback of video segments freezes with errors in media-internals -
+  https://bugs.chromium.org/p/chromium/issues/detail?id=711829
 
 ## others
 
 ### chrome
 
-- Regression: Playback of mediaStream recording shows blank video - https://bugs.chromium.org/p/chromium/issues/detail?id=657532
+- Regression: Playback of mediaStream recording shows blank video -
+  https://bugs.chromium.org/p/chromium/issues/detail?id=657532
 
 ### firefox
 
-- Webm video recorded with MediaRecorder cannot be played more than once - https://bugzilla.mozilla.org/show_bug.cgi?id=1272371
+- Webm video recorded with MediaRecorder cannot be played more than once -
+  https://bugzilla.mozilla.org/show_bug.cgi?id=1272371
 
 # related works
 

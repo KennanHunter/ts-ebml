@@ -81,7 +81,7 @@ export default class EBMLReader extends EventEmitter {
       TrackNumber: -1,
       TrackType: -1,
       DefaultDuration: null,
-      CodecDelay: null
+      CodecDelay: null,
     };
     this.trackTypes = [];
     this.trackDefaultDuration = [];
@@ -182,7 +182,7 @@ export default class EBMLReader extends EventEmitter {
           const o = Object.assign({}, parent, {
             name: parent.name,
             type: parent.type,
-            isEnd: true
+            isEnd: true,
           });
           this.chunks.push(o);
         }
@@ -199,7 +199,7 @@ export default class EBMLReader extends EventEmitter {
       const {
         timecode: timestamp,
         trackNumber,
-        frames
+        frames,
       } = tools.ebmlBlock(elm.data);
       if (this.trackTypes[trackNumber] === 1) {
         // trackType === 1 => video track
@@ -213,23 +213,23 @@ export default class EBMLReader extends EventEmitter {
             this.cues.push({
               CueTrack: trackNumber,
               CueClusterPosition: this.lastClusterPosition,
-              CueTime
+              CueTime,
             });
             this.emit("cue_info", {
               CueTrack: trackNumber,
               CueClusterPosition: this.lastClusterPosition,
-              CueTime: this.lastClusterTimestamp
+              CueTime: this.lastClusterTimestamp,
             });
             this.emit("cue", {
               CueTrack: trackNumber,
               CueClusterPosition: this.lastClusterPosition,
-              CueTime
+              CueTime,
             });
           }
         }
         this.last2SimpleBlockVideoTrackTimestamp = [
           this.last2SimpleBlockVideoTrackTimestamp[1],
-          timestamp
+          timestamp,
         ];
       } else if (this.trackTypes[trackNumber] === 2) {
         // trackType === 2 => audio track
@@ -240,29 +240,29 @@ export default class EBMLReader extends EventEmitter {
             this.cues.push({
               CueTrack: trackNumber,
               CueClusterPosition: this.lastClusterPosition,
-              CueTime
+              CueTime,
             });
             this.emit("cue_info", {
               CueTrack: trackNumber,
               CueClusterPosition: this.lastClusterPosition,
-              CueTime: this.lastClusterTimestamp
+              CueTime: this.lastClusterTimestamp,
             });
             this.emit("cue", {
               CueTrack: trackNumber,
               CueClusterPosition: this.lastClusterPosition,
-              CueTime
+              CueTime,
             });
           }
         }
         this.last2SimpleBlockAudioTrackTimestamp = [
           this.last2SimpleBlockAudioTrackTimestamp[1],
-          timestamp
+          timestamp,
         ];
       }
       if (this.use_duration_every_simpleblock) {
         this.emit("duration", {
           timestampScale: this.timestampScale,
-          duration: this.duration
+          duration: this.duration,
         });
       }
       if (this.use_webp) {
@@ -302,7 +302,7 @@ export default class EBMLReader extends EventEmitter {
           TrackNumber: -1,
           TrackType: -1,
           DefaultDuration: null,
-          CodecDelay: null
+          CodecDelay: null,
         };
       }
     } else if (elm.type === "u" && elm.name === "TrackType") {
@@ -434,7 +434,7 @@ export default class EBMLReader extends EventEmitter {
    */
   override addListener(
     event: "segment_offset",
-    listener: (ev: number) => void
+    listener: (ev: number) => void,
   ): this;
   /**
    * @deprecated
@@ -443,36 +443,36 @@ export default class EBMLReader extends EventEmitter {
    */
   override addListener(
     event: "cluster_ptr",
-    listener: (ev: number) => void
+    listener: (ev: number) => void,
   ): this;
   /** @deprecated
    * emit on every cue point for cluster to create seekable webm file from MediaRecorder
    * */
   override addListener(
     event: "cue_info",
-    listener: (ev: CueInfo) => void
+    listener: (ev: CueInfo) => void,
   ): this;
   /** emit on every cue point for cluster to create seekable webm file from MediaRecorder */
   override addListener(event: "cue", listener: (ev: CueInfo) => void): this;
   /** latest EBML > Info > TimestampScale and EBML > Info > Duration to create seekable webm file from MediaRecorder */
   override addListener(
     event: "duration",
-    listener: (ev: DurationInfo) => void
+    listener: (ev: DurationInfo) => void,
   ): this;
   /** EBML header without Cluster Element for recording metadata chunk */
   override addListener(
     event: "metadata",
-    listener: (ev: SegmentInfo & { metadataSize: number }) => void
+    listener: (ev: SegmentInfo & { metadataSize: number }) => void,
   ): this;
   /** emit every Cluster Element and its children for recording chunk */
   override addListener(
     event: "cluster",
-    listener: (ev: SegmentInfo & { timestamp: number }) => void
+    listener: (ev: SegmentInfo & { timestamp: number }) => void,
   ): this;
   /** for thumbnail */
   override addListener(
     event: "webp",
-    listener: (ev: ThumbnailInfo) => void
+    listener: (ev: ThumbnailInfo) => void,
   ): this;
   override addListener(event: string, listener: (ev: any) => void): this {
     return super.addListener(event, listener);

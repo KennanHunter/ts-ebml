@@ -23,7 +23,10 @@ export default class EBMLEncoder {
 
   encode(elms: EBML.EBMLElementBuffer[]): ArrayBuffer {
     return tools.concat(
-      elms.reduce<Buffer[]>((lst, elm) => lst.concat(this.encodeChunk(elm)), [])
+      elms.reduce<Buffer[]>(
+        (lst, elm) => lst.concat(this.encodeChunk(elm)),
+        [],
+      ),
     ).buffer;
   }
 
@@ -75,7 +78,7 @@ export default class EBMLEncoder {
         tagId,
         elm,
         children: [] as DataTree[],
-        data
+        data,
       });
       return;
     }
@@ -101,7 +104,7 @@ export default class EBMLEncoder {
       tagId,
       elm,
       children: [] as DataTree[],
-      data: null
+      data: null,
     };
 
     if (this._stack.length > 0) {
@@ -130,7 +133,7 @@ export default class EBMLEncoder {
       tag.data = tools.encodeTag(
         tag.tagId,
         childTagDataBuffer,
-        tag.elm.unknownSize
+        tag.elm.unknownSize,
       );
     } else {
       tag.data = tools.encodeTag(tag.tagId, childTagDataBuffer);

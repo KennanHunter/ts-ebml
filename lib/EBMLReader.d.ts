@@ -99,8 +99,8 @@ export default class EBMLReader extends EventEmitter {
     listener: (
       ev: SegmentInfo & {
         metadataSize: number;
-      }
-    ) => void
+      },
+    ) => void,
   ): this;
   /** emit every Cluster Element and its children for recording chunk */
   addListener(
@@ -108,8 +108,8 @@ export default class EBMLReader extends EventEmitter {
     listener: (
       ev: SegmentInfo & {
         timestamp: number;
-      }
-    ) => void
+      },
+    ) => void,
   ): this;
   /** for thumbnail */
   addListener(event: "webp", listener: (ev: ThumbnailInfo) => void): this;

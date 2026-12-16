@@ -10,7 +10,7 @@ import _block from "ebml-block";
 
 export const readVint: (
   buffer: Buffer,
-  start: number
+  start: number,
 ) => null | { length: number; value: number } = _tools.readVint;
 export const writeVint: (val: number) => Buffer = _tools.writeVint;
 
@@ -25,14 +25,14 @@ export function readBlock(buf: ArrayBuffer): EBML.SimpleBlock {
 export function encodeTag(
   tagId: Buffer,
   tagData: Buffer,
-  unknownSize = false
+  unknownSize = false,
 ): Buffer {
   return concat([
     tagId,
     unknownSize
       ? Buffer.from("01ffffffffffffff", "hex")
       : writeVint(tagData.length),
-    tagData
+    tagData,
   ]);
 }
 
@@ -55,7 +55,7 @@ export function WebPFrameFilter(elms: EBML.EBMLElementDetail[]): Blob[] {
  * WebP ファイルにできる SimpleBlock の パスフィルタ
  */
 export function WebPBlockFilter(
-  elms: EBML.EBMLElementDetail[]
+  elms: EBML.EBMLElementDetail[],
 ): (EBML.BinaryElement & EBML.ElementDetail & { data: Buffer })[] {
   return elms.reduce<
     (EBML.BinaryElement & EBML.ElementDetail & { data: Buffer })[]
@@ -100,7 +100,7 @@ export function createRIFFChunk(FourCC: string, chunk: Buffer): Buffer {
     chunkSize,
     chunk,
     // padding
-    Buffer.alloc(chunk.byteLength % 2 === 0 ? 0 : 1)
+    Buffer.alloc(chunk.byteLength % 2 === 0 ? 0 : 1),
   ]);
 }
 
@@ -217,7 +217,7 @@ export function makeMetadataSeekable(
   duration: number,
   cuesInfo: { CueTrack: number; CueClusterPosition: number; CueTime: number }[],
   cuesOffset: number = 0,
-  cuesPosition: number = 0
+  cuesPosition: number = 0,
 ): ArrayBuffer {
   // extract the header, we can reuse this as-is
   const header = extractElement("EBML", originalMetadata);
@@ -242,13 +242,13 @@ export function makeMetadataSeekable(
   // extract the segment info, remove the potentially existing Duration element, and add our own one.
   const info: EBML.EBMLElementBuffer[] = extractElement(
     "Info",
-    originalMetadata
+    originalMetadata,
   );
   removeElement("Duration", info);
   info.splice(1, 0, {
     name: "Duration",
     type: "f",
-    data: createFloatBuffer(duration, 8)
+    data: createFloatBuffer(duration, 8),
   });
   const infoSize = encodedSizeOfEbml(info);
   //console.error("Info size: " + infoSize);
@@ -312,12 +312,12 @@ export function makeMetadataSeekable(
     seekHead.push({
       name: "SeekID",
       type: "b",
-      data: Buffer.from([0x15, 0x49, 0xa9, 0x66])
+      data: Buffer.from([0x15, 0x49, 0xa9, 0x66]),
     });
     seekHead.push({
       name: "SeekPosition",
       type: "u",
-      data: createUIntBuffer(infoStart)
+      data: createUIntBuffer(infoStart),
     });
     seekHead.push({ name: "Seek", type: "m", isEnd: true });
     seekHead.push({ name: "Seek", type: "m", isEnd: false });
@@ -325,12 +325,12 @@ export function makeMetadataSeekable(
     seekHead.push({
       name: "SeekID",
       type: "b",
-      data: Buffer.from([0x16, 0x54, 0xae, 0x6b])
+      data: Buffer.from([0x16, 0x54, 0xae, 0x6b]),
     });
     seekHead.push({
       name: "SeekPosition",
       type: "u",
-      data: createUIntBuffer(tracksStart)
+      data: createUIntBuffer(tracksStart),
     });
     seekHead.push({ name: "Seek", type: "m", isEnd: true });
     seekHead.push({ name: "Seek", type: "m", isEnd: false });
@@ -338,12 +338,12 @@ export function makeMetadataSeekable(
     seekHead.push({
       name: "SeekID",
       type: "b",
-      data: Buffer.from([0x1c, 0x53, 0xbb, 0x6b])
+      data: Buffer.from([0x1c, 0x53, 0xbb, 0x6b]),
     });
     seekHead.push({
       name: "SeekPosition",
       type: "u",
-      data: createUIntBuffer(cuesStart)
+      data: createUIntBuffer(cuesStart),
     });
     seekHead.push({ name: "Seek", type: "m", isEnd: true });
     seekHead.push({ name: "SeekHead", type: "m", isEnd: true });
@@ -360,13 +360,13 @@ export function makeMetadataSeekable(
       cues.push({
         name: "CueTime",
         type: "u",
-        data: createUIntBuffer(CueTime)
+        data: createUIntBuffer(CueTime),
       });
       cues.push({ name: "CueTrackPositions", type: "m", isEnd: false });
       cues.push({
         name: "CueTrack",
         type: "u",
-        data: createUIntBuffer(CueTrack)
+        data: createUIntBuffer(CueTrack),
       });
       // tslint:disable-next-line:max-line-length
       //console.error(`CueClusterPosition: ${CueClusterPosition}, Corrected to: ${CueClusterPosition - segmentContentStartPos}  , offset by ${sizeDifference} to become ${(CueClusterPosition - segmentContentStartPos) + sizeDifference - segmentContentStartPos}`);
@@ -383,7 +383,7 @@ export function makeMetadataSeekable(
       cues.push({
         name: "CueClusterPosition",
         type: "u",
-        data: createUIntBuffer(_CueClusterPosition)
+        data: createUIntBuffer(_CueClusterPosition),
       });
       cues.push({ name: "CueTrackPositions", type: "m", isEnd: true });
       cues.push({ name: "CuePoint", type: "m", isEnd: true });
@@ -415,7 +415,7 @@ export function makeMetadataSeekable(
     seekHead,
     info,
     tracks,
-    cuesPosition ? [] : cues
+    cuesPosition ? [] : cues,
   ] as Array<any>);
 
   const result = new Encoder().encode(finalMetadata);
@@ -449,7 +449,7 @@ export function printElementIds(metadata: EBML.EBMLElementBuffer[]) {
  */
 export function removeElement(
   idName: string,
-  metadata: EBML.EBMLElementBuffer[]
+  metadata: EBML.EBMLElementBuffer[],
 ) {
   // const result: EBML.EBMLElementBuffer[] = [];
   let start: number = -1;
@@ -466,7 +466,7 @@ export function removeElement(
           // we've reached the end, extract the whole thing
           if (start === -1) {
             throw new Error(
-              `Detected ${idName} closing element before finding the start`
+              `Detected ${idName} closing element before finding the start`,
             );
           }
 
@@ -490,7 +490,7 @@ export function removeElement(
  */
 export function extractElement(
   idName: string,
-  metadata: EBML.EBMLElementBuffer[]
+  metadata: EBML.EBMLElementBuffer[],
 ): EBML.EBMLElementBuffer[] {
   let result: EBML.EBMLElementBuffer[] = [];
   let start: number = -1;
@@ -507,7 +507,7 @@ export function extractElement(
           // we've reached the end, extract the whole thing
           if (start === -1) {
             throw new Error(
-              `Detected ${idName} closing element before finding the start`
+              `Detected ${idName} closing element before finding the start`,
             );
           }
 
@@ -545,11 +545,11 @@ export function putRefinedMetaData(
       CueClusterPosition: number;
       CueTime: number;
     }[];
-  }
+  },
 ): ArrayBuffer {
   if (Array.isArray(info.cueInfos) && !Array.isArray(info.cues)) {
     console.warn(
-      "putRefinedMetaData: info.cueInfos property is deprecated. please use info.cues"
+      "putRefinedMetaData: info.cueInfos property is deprecated. please use info.cues",
     );
     info.cues = info.cueInfos;
   }
@@ -615,8 +615,8 @@ export function putRefinedMetaData(
         ([] as EBML.EBMLElementBuffer[]).concat(
           ebml,
           [{ type: "m", name: "Segment", isEnd: false, unknownSize: true }],
-          refined
-        )
+          refined,
+        ),
       );
     }
     newPayloadSize = newNewRefinedSize;
@@ -624,7 +624,7 @@ export function putRefinedMetaData(
   throw new Error(
     "unable to refine metadata, stable size could not be found in " +
       count +
-      " iterations!"
+      " iterations!",
   );
 }
 // Given a list of EBMLElementBuffers, returns their encoded size in bytes
@@ -642,7 +642,7 @@ function refineMetadata(
     duration?: number;
     clusterPtrs?: number[];
     cues?: { CueTrack: number; CueClusterPosition: number; CueTime: number }[];
-  }
+  },
 ): EBML.EBMLElementBuffer[] {
   const { duration, clusterPtrs, cues } = info;
   const _metadata: EBML.EBMLElementBuffer[] = mesetadata.slice(0);
@@ -657,7 +657,7 @@ function refineMetadata(
     }
     if (!overwrited) {
       insertTag(_metadata, "Info", [
-        { name: "Duration", type: "f", data: createFloatBuffer(duration, 8) }
+        { name: "Duration", type: "f", data: createFloatBuffer(duration, 8) },
       ]);
     }
   }
@@ -668,7 +668,7 @@ function refineMetadata(
   let seekhead_children: EBML.EBMLElementBuffer[] = [];
   if (Array.isArray(clusterPtrs)) {
     console.warn(
-      "append cluster pointers to seekhead is deprecated. please use cues"
+      "append cluster pointers to seekhead is deprecated. please use cues",
     );
     seekhead_children = create_seek_from_clusters(clusterPtrs, sizeDiff);
   }
@@ -738,7 +738,7 @@ function create_seekhead(
 */
 function create_seek_from_clusters(
   clusterPtrs: number[],
-  sizeDiff: number
+  sizeDiff: number,
 ): EBML.EBMLElementBuffer[] {
   const seeks: EBML.EBMLElementBuffer[] = [];
   for (const start of clusterPtrs) {
@@ -747,12 +747,12 @@ function create_seek_from_clusters(
     seeks.push({
       name: "SeekID",
       type: "b",
-      data: Buffer.from([0x1f, 0x43, 0xb6, 0x75])
+      data: Buffer.from([0x1f, 0x43, 0xb6, 0x75]),
     });
     seeks.push({
       name: "SeekPosition",
       type: "u",
-      data: createUIntBuffer(start + sizeDiff)
+      data: createUIntBuffer(start + sizeDiff),
     });
     seeks.push({ name: "Seek", type: "m", isEnd: true });
   }
@@ -761,7 +761,7 @@ function create_seek_from_clusters(
 
 function create_cue(
   cueInfos: { CueTrack: number; CueClusterPosition: number; CueTime: number }[],
-  sizeDiff: number
+  sizeDiff: number,
 ): EBML.EBMLElementBuffer[] {
   const cues: EBML.EBMLElementBuffer[] = [];
   for (const { CueTrack, CueClusterPosition, CueTime } of cueInfos) {
@@ -772,12 +772,12 @@ function create_cue(
     cues.push({
       name: "CueTrack",
       type: "u",
-      data: createUIntBuffer(CueTrack)
+      data: createUIntBuffer(CueTrack),
     });
     cues.push({
       name: "CueClusterPosition",
       type: "u",
-      data: createUIntBuffer(CueClusterPosition + sizeDiff)
+      data: createUIntBuffer(CueClusterPosition + sizeDiff),
     });
     cues.push({ name: "CueTrackPositions", type: "m", isEnd: true });
     cues.push({ name: "CuePoint", type: "m", isEnd: true });
@@ -789,7 +789,7 @@ function insertTag(
   _metadata: EBML.EBMLElementBuffer[],
   tagName: string,
   children: EBML.EBMLElementBuffer[],
-  insertHead: boolean = false
+  insertHead: boolean = false,
 ): void {
   // find the tagname from _metadata
   let idx = -1;
@@ -804,13 +804,13 @@ function insertTag(
     // insert [<CuePoint />] to <Cues />
     Array.prototype.splice.apply(
       _metadata,
-      ([idx + 1, 0] as Array<any>).concat(children) as any
+      ([idx + 1, 0] as Array<any>).concat(children) as any,
     );
   } else if (insertHead) {
     const elms = ([] as EBML.EBMLElementBuffer[]).concat(
       [{ name: tagName, type: "m", isEnd: false }],
       children,
-      [{ name: tagName, type: "m", isEnd: true }]
+      [{ name: tagName, type: "m", isEnd: true }],
     );
     elms.reverse();
     for (const elm of elms) {
@@ -832,13 +832,13 @@ export function concat(list: Buffer[]): Buffer {
 }
 
 export function encodeValueToBuffer(
-  elm: EBML.MasterElement
+  elm: EBML.MasterElement,
 ): EBML.MasterElement;
 export function encodeValueToBuffer(
-  elm: EBML.ChildElementsValue
+  elm: EBML.ChildElementsValue,
 ): EBML.ChildElementBuffer;
 export function encodeValueToBuffer(
-  elm: EBML.EBMLElementValue
+  elm: EBML.EBMLElementValue,
 ): EBML.EBMLElementBuffer {
   let data = Buffer.alloc(0);
   if (elm.type === "m") {
@@ -920,14 +920,14 @@ export function createFloatBuffer(value: number, bytes: 4 | 8 = 8): Buffer {
 }
 
 export function convertEBMLDateToJSDate(
-  int64str: number | string | Date
+  int64str: number | string | Date,
 ): Date {
   if (int64str instanceof Date) {
     return int64str;
   }
   return new Date(
     new Date("2001-01-01T00:00:00.000Z").getTime() +
-      Number(int64str) / 1000 / 1000
+      Number(int64str) / 1000 / 1000,
   );
 }
 

@@ -1,7 +1,7 @@
 import * as EBML from "./EBML";
 export declare const readVint: (
   buffer: Buffer,
-  start: number
+  start: number,
 ) => null | {
   length: number;
   value: number;
@@ -15,7 +15,7 @@ export declare function readBlock(buf: ArrayBuffer): EBML.SimpleBlock;
 export declare function encodeTag(
   tagId: Buffer,
   tagData: Buffer,
-  unknownSize?: boolean
+  unknownSize?: boolean,
 ): Buffer;
 /**
  * @return - SimpleBlock to WebP Filter
@@ -25,7 +25,7 @@ export declare function WebPFrameFilter(elms: EBML.EBMLElementDetail[]): Blob[];
  * WebP ファイルにできる SimpleBlock の パスフィルタ
  */
 export declare function WebPBlockFilter(
-  elms: EBML.EBMLElementDetail[]
+  elms: EBML.EBMLElementDetail[],
 ): (EBML.BinaryElement &
   EBML.ElementDetail & {
     data: Buffer;
@@ -56,7 +56,7 @@ export declare function makeMetadataSeekable(
     CueTime: number;
   }[],
   cuesOffset?: number,
-  cuesPosition?: number
+  cuesPosition?: number,
 ): ArrayBuffer;
 /**
  * print all element id names in a list
@@ -81,7 +81,7 @@ export function printElementIds(metadata: EBML.EBMLElementBuffer[]) {
  */
 export declare function removeElement(
   idName: string,
-  metadata: EBML.EBMLElementBuffer[]
+  metadata: EBML.EBMLElementBuffer[],
 ): void;
 /**
  * extract the first occurance of an EBML tag from a flattened array of EBML data.
@@ -91,7 +91,7 @@ export declare function removeElement(
  */
 export declare function extractElement(
   idName: string,
-  metadata: EBML.EBMLElementBuffer[]
+  metadata: EBML.EBMLElementBuffer[],
 ): EBML.EBMLElementBuffer[];
 /**
  * @deprecated
@@ -117,20 +117,20 @@ export declare function putRefinedMetaData(
       CueClusterPosition: number;
       CueTime: number;
     }[];
-  }
+  },
 ): ArrayBuffer;
 export declare function concat(list: Buffer[]): Buffer;
 export declare function encodeValueToBuffer(
-  elm: EBML.MasterElement
+  elm: EBML.MasterElement,
 ): EBML.MasterElement;
 export declare function encodeValueToBuffer(
-  elm: EBML.ChildElementsValue
+  elm: EBML.ChildElementsValue,
 ): EBML.ChildElementBuffer;
 export declare function createUIntBuffer(value: number): Buffer;
 export declare function createIntBuffer(value: number): Buffer;
 export declare function createFloatBuffer(value: number, bytes?: 4 | 8): Buffer;
 export declare function convertEBMLDateToJSDate(
-  int64str: number | string | Date
+  int64str: number | string | Date,
 ): Date;
 /**
  * Converts a Buffer (Big-Endian) of arbitrary length to an unsigned BigInt.
