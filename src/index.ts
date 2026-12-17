@@ -1,6 +1,6 @@
 ﻿// ts-ebml's implementation uses Node's Buffer throughout. In the
 // browser that global doesn't exist, so install the npm polyfill as a
-// side-effect of importing this entry — consumers don't need to think
+// side-effect of importing this entry - consumers don't need to think
 // about it. No-op when Buffer is already defined (Node, or a parent
 // polyfill).
 import { Buffer as PolyfillBuffer } from "buffer";

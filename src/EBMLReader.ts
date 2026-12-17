@@ -350,6 +350,11 @@ export default class EBMLReader extends EventEmitter {
       console.warn("no video, no audio track");
       return 0;
     }
+    // kennan's note: according to my dictionary this could be
+    // translated as
+    // "the default duration is raw dog nano sec"
+    // if that's actually what he means that's cool as hell
+    //
     // defaultDuration は 生の nano sec
     let defaultDuration = 0;
     // nanoseconds

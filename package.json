@@ -3,10 +3,7 @@
   "version": "3.0.2",
   "description": "ebml decoder and encoder",
   "type": "module",
-  "scripts": {
-    "clean": "rimraf lib/*",
-    "build": "tsc -p ."
-  },
+  "scripts": {},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/KennanHunter/ts-ebml.git"
@@ -20,8 +17,9 @@
   ],
   "author": "legokichi duckscallion",
   "license": "MIT",
-  "main": "./lib/index.js",
-  "typings": "./lib/index.d.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "dependencies": {
     "buffer": "^6.0.3",
     "ebml": "^3.0.0",
@@ -32,7 +30,6 @@
   },
   "devDependencies": {
     "@types/node": "^20.11.19",
-    "rimraf": "^5.0.5",
     "typescript": "^5.2.2"
   }
 }
